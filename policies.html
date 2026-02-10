@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0b1320"/>
+<title>Policies • G&D Induction</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="icon" href="favicon.png"/>
+<style>
+:root{
+  --bg:#0b1320; --text:#eaf0ff; --muted:#b7c3e6;
+  --accent:#66e3ff; --accent2:#7cffb1;
+  --shadow: 0 14px 28px rgba(0,0,0,.35);
+  --radius: 18px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(900px 600px at 20% -10%, rgba(102,227,255,.18), transparent 60%),
+              radial-gradient(800px 600px at 90% 10%, rgba(124,255,177,.12), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky; top:0; z-index:10; backdrop-filter: blur(10px); background: rgba(11,19,32,.78); border-bottom: 1px solid rgba(255,255,255,.08);}
+.topbar-inner{max-width:980px; margin:0 auto; padding:10px 14px; display:flex; align-items:center; gap:12px;}
+.logo{width:44px; height:44px; border-radius:12px; background: rgba(255,255,255,.06); display:grid; place-items:center; overflow:hidden; box-shadow: 0 8px 18px rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.08);}
+.logo img{width:100%; height:100%; object-fit:cover}
+.brand{line-height:1.1}
+.brand .name{font-weight:850; letter-spacing:.2px}
+.brand .sub{font-size:.86rem; color:var(--muted)}
+.wrap{max-width:980px; margin:0 auto; padding:16px 14px 92px}
+.card{border-radius: var(--radius); background: rgba(18,28,46,.88); border:1px solid rgba(255,255,255,.10); box-shadow: var(--shadow); overflow:hidden;}
+.hd{padding:14px 14px 10px; display:flex; gap:10px; align-items:flex-start; border-bottom:1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(255,255,255,.04), transparent);}
+.ic{width:38px; height:38px; border-radius:14px; background: rgba(102,227,255,.12); display:grid; place-items:center; font-size:18px; border:1px solid rgba(102,227,255,.18);}
+.hd h2{margin:0; font-size:1.05rem}
+.hd .note{margin:4px 0 0; color:var(--muted); font-size:.92rem; line-height:1.4}
+.bd{padding:12px 14px 14px}
+.tabs{
+  position:fixed; left:0; right:0; bottom:0;
+  background: rgba(11,19,32,.92);
+  border-top:1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(10px);
+}
+.tabs-inner{max-width:980px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:10px 14px;}
+.tab{
+  text-align:center; padding:10px 8px; border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+  color:var(--text); font-weight:800; font-size:.9rem;
+}
+.tab small{display:block; color:var(--muted); font-weight:650; margin-top:2px}
+.tab.active{border-color: rgba(102,227,255,.35); background: linear-gradient(135deg, rgba(102,227,255,.22), rgba(124,255,177,.16));}
+.callout{margin-top:10px; border-radius:14px; padding:12px; border:1px solid rgba(255,255,255,.10); background: rgba(102,227,255,.08); color: var(--text);}
+details.acc{border-radius: 14px; background: rgba(15,24,40,.85); border:1px solid rgba(255,255,255,.09); margin:10px 0; overflow:hidden;}
+summary{list-style:none; cursor:pointer; padding:12px 12px; display:flex; justify-content:space-between; align-items:center; gap:12px; font-weight:800;}
+summary::-webkit-details-marker{display:none}
+.sum-left{display:flex; align-items:center; gap:10px; min-width:0}
+.sum-title{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bubble{width:30px; height:30px; border-radius:12px; display:grid; place-items:center; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10);}
+.chev{opacity:.8; transition: transform .15s ease}
+details[open] .chev{transform: rotate(180deg)}
+.acc-body{padding:0 12px 12px; color:var(--muted); line-height:1.55}
+.acc-body p{margin:10px 0 0}
+.acc-body ul{margin:10px 0 0 18px}
+.checklist label{display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:14px; border:1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.03); margin:8px 0; cursor:pointer;}
+.checklist input{margin-top:3px}
+.progress{margin-top:10px; height:10px; background: rgba(255,255,255,.08); border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,.10);}
+.bar{height:100%; width:0%; background: linear-gradient(90deg, rgba(102,227,255,.95), rgba(124,255,177,.95));}
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:76px; background: rgba(18,28,46,.95); border:1px solid rgba(255,255,255,.12); padding:10px 12px; border-radius:14px; box-shadow: var(--shadow); display:none; max-width: 92vw;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo"><img src="logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.textContent='🛡️';"/></div>
+    <div class="brand">
+      <div class="name">G&amp;D Security Solutions Ltd</div>
+      <div class="sub">Policies & Procedures</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="hd">
+      <div class="ic">📘</div>
+      <div>
+        <h2>Policies</h2>
+        <div class="note">Tap each section to expand (matches your Word doc + additions).</div>
+      </div>
+    </div>
+    <div class="bd">
+      
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">👋</span> <span class="sum-title">Welcome Statement</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Welcome to G&amp;D Security Solutions Ltd. We are committed to providing a safe, professional, and supportive working environment. This induction pack provides the key policies, procedures, and information you will need to work effectively and safely as part of our team.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">🏢</span> <span class="sum-title">Company Overview</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><ul><li>About Us: Established in 2020, with over 45 years of combined management experience in the security industry.</li><li>Services Provided: Door Supervision, Event Security, Corporate Security, Mobile Patrols, K9 Units, Training &amp; Development.</li><li>Values: Professionalism, Reliability, Integrity, Teamwork, and Safety.</li></ul></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">☎️</span> <span class="sum-title">Key Contact Information</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><ul><li>Head Office: 25 Mayfly Way, Old Ipswich Road, Colchester, Essex, CO7 7WX</li><li>Control Room / 24hr Emergency Line: 07399639690</li><li>Operations: 07399 639690 – Manager on Duty</li><li>Rota &amp; Welfare: Sam Donoghue – 07587006868</li><li>Email (General): info@gd-securitysolutions.co.uk</li></ul></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">🕒</span> <span class="sum-title">Booking On &amp; Off Procedure</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>All staff must book on and off via Guardhouse App.<br>Failure to book on/off may result in issues with shift payment.<br>If you are asked to stay late by a client, notes MUST be added to Guardhouse – with who asked (must be an authorized person), what position and what time you finished.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">👔</span> <span class="sum-title">Uniform &amp; Presentation Policy</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><ul><li>Standards: Uniform must be clean, pressed, and worn correctly at all times.</li><li>SIA Badge: Must be displayed at all times (If applicable)</li><li>Personal Appearance: Hair neat, no offensive tattoos visible, good hygiene.</li></ul></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">🦺</span> <span class="sum-title">Health &amp; Safety Policy</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Follow all site-specific safety rules. Report accidents, near misses, or hazards immediately to your Supervisor/Control. PPE must be worn where issued. All staff have a duty of care to themselves, colleagues, and the public.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">📝</span> <span class="sum-title">Incident Reporting</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Complete an Incident Report Form (Found on Guardhouse) for any incident, accident, or conflict. Submit to Guardhouse prior to finishing your shift (reports can only be submitted whilst you are booked on). Reports must be factual, clear, and accurate.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">📻</span> <span class="sum-title">Communication &amp; Radios</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Radios must be checked at the start of each shift. Use professional language at all times. Keep communication short, clear, and relevant. Report all incidents immediately to the Control Room.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">⚖️</span> <span class="sum-title">Code of Conduct</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Treat colleagues, clients, and the public with respect. No tolerance for bullying, harassment, or discrimination.<br>Drugs and/or alcohol misuse, and theft will result in immediate dismissal. Always act professionally and within the law.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">🪪</span> <span class="sum-title">SIA Licensing Compliance</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>If you are acting as an SIA operative - You must hold a valid SIA licence for your role (DS, CP, CCTV). Keep your licence in date and inform HR if renewed or replaced. Carry and display your badge at all times while on duty.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">🎓</span> <span class="sum-title">Training &amp; Development</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Mandatory training includes: First Aid, Fire Safety, Conflict Management, ACT, and PI (where required).<br>Opportunities for further training through G&amp;D Training Ltd.<br>Regular refresher training and appraisals will be carried out.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">💷</span> <span class="sum-title">Pay &amp; HR Procedures</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Pay rates may vary depending on the role, site, and client requirements. However, G&amp;D Security Solutions Ltd will always pay at or above the applicable legal minimum wage / National Living Wage.</p><p>If you are unsure of the pay rate for a particular booking, confirm with Operations before the shift.</p><ul><li>Payroll: Paid 28 days from invoice, or last day of the following month via bank transfer.</li><li>Timesheets/Rota: Must be completed accurately.</li><li>Holiday / Non-Availability – 2 weeks notice required.</li><li>Sickness/Absence: Call Operations phone at least 2 hours prior to your shift – Texts do not confirm messages have been read unless replied to. It is your responsibility to make sure management team is aware of any sickness / absence.</li></ul></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">🚗</span> <span class="sum-title">Travel Costs (Lift Share)</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Where staff share travel by lift in a colleague’s car, a set amount may be deducted from passengers and added to the driver’s pay.</p><p>Typical guide (may be adjusted by management/contract):<br>• 80–100+ miles: £20<br>• 65–80 miles: £15<br>• 40–65 miles: £10<br>• Up to 40 miles: As agreed (often £0)</p><p>If a different arrangement is agreed for a specific contract, that agreement takes priority.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">🫶</span> <span class="sum-title">Staff Welfare &amp; Support</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>We are committed to staff wellbeing and welfare checks. Access to mental health support and confidential advice.<br>Welfare Manager: Sam Donoghue (07587006868)<br>Employee Assistance Program: 0800 047 4097</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">📌</span> <span class="sum-title">Disciplinary &amp; Grievance Procedures</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Disciplinary action may be taken for: lateness, non-compliance with procedures, and misconduct. Grievances should be raised with your line manager or HR in writing. We aim to resolve issues fairly and professionally.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">📅</span> <span class="sum-title">Non-Availability</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>Please make sure if you are not available for long periods of time or specific days of a week (such as university courses, long term holidays, other work) you put the dates into guardhouse, this will help us to insure that we only take on the correct amount of work for that period.</p></div>
+      </details>
+    
+      <details class="acc">
+        <summary><span class="sum-left"><span class="bubble">💼</span> <span class="sum-title">Commission</span></span><span class="chev">⌄</span></summary>
+        <div class="acc-body"><p>As a company, G&amp;D operates a commission system for the following: New Contracts, New Training Opportunities, and New Staff.<br>Terms and Conditions apply.<br>Thank you for taking the time to read this induction.<br>Any questions please do not hesitate to contact anyone of the management team.</p></div>
+      </details>
+    
+      <div class="callout"><b>Thank you</b> for reading the induction. Any questions — contact management.</div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tabs-inner">
+    <a class="tab" href="index.html">Home<small>Start</small></a>
+    <a class="tab active" href="policies.html">Policies<small>All sections</small></a>
+    <a class="tab" href="training.html">Training<small>Links</small></a>
+    <a class="tab" href="checklist.html">Checklist<small>Progress</small></a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0b1320"/>
+<title>Checklist • G&D Induction</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="icon" href="favicon.png"/>
+<style>
+:root{
+  --bg:#0b1320; --text:#eaf0ff; --muted:#b7c3e6;
+  --accent:#66e3ff; --accent2:#7cffb1;
+  --shadow: 0 14px 28px rgba(0,0,0,.35);
+  --radius: 18px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(900px 600px at 20% -10%, rgba(102,227,255,.18), transparent 60%),
+              radial-gradient(800px 600px at 90% 10%, rgba(124,255,177,.12), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky; top:0; z-index:10; backdrop-filter: blur(10px); background: rgba(11,19,32,.78); border-bottom: 1px solid rgba(255,255,255,.08);}
+.topbar-inner{max-width:980px; margin:0 auto; padding:10px 14px; display:flex; align-items:center; gap:12px;}
+.logo{width:44px; height:44px; border-radius:12px; background: rgba(255,255,255,.06); display:grid; place-items:center; overflow:hidden; box-shadow: 0 8px 18px rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.08);}
+.logo img{width:100%; height:100%; object-fit:cover}
+.brand{line-height:1.1}
+.brand .name{font-weight:850; letter-spacing:.2px}
+.brand .sub{font-size:.86rem; color:var(--muted)}
+.wrap{max-width:980px; margin:0 auto; padding:16px 14px 92px}
+.card{border-radius: var(--radius); background: rgba(18,28,46,.88); border:1px solid rgba(255,255,255,.10); box-shadow: var(--shadow); overflow:hidden;}
+.hd{padding:14px 14px 10px; display:flex; gap:10px; align-items:flex-start; border-bottom:1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(255,255,255,.04), transparent);}
+.ic{width:38px; height:38px; border-radius:14px; background: rgba(102,227,255,.12); display:grid; place-items:center; font-size:18px; border:1px solid rgba(102,227,255,.18);}
+.hd h2{margin:0; font-size:1.05rem}
+.hd .note{margin:4px 0 0; color:var(--muted); font-size:.92rem; line-height:1.4}
+.bd{padding:12px 14px 14px}
+.tabs{
+  position:fixed; left:0; right:0; bottom:0;
+  background: rgba(11,19,32,.92);
+  border-top:1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(10px);
+}
+.tabs-inner{max-width:980px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:10px 14px;}
+.tab{
+  text-align:center; padding:10px 8px; border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+  color:var(--text); font-weight:800; font-size:.9rem;
+}
+.tab small{display:block; color:var(--muted); font-weight:650; margin-top:2px}
+.tab.active{border-color: rgba(102,227,255,.35); background: linear-gradient(135deg, rgba(102,227,255,.22), rgba(124,255,177,.16));}
+.callout{margin-top:10px; border-radius:14px; padding:12px; border:1px solid rgba(255,255,255,.10); background: rgba(102,227,255,.08); color: var(--text);}
+details.acc{border-radius: 14px; background: rgba(15,24,40,.85); border:1px solid rgba(255,255,255,.09); margin:10px 0; overflow:hidden;}
+summary{list-style:none; cursor:pointer; padding:12px 12px; display:flex; justify-content:space-between; align-items:center; gap:12px; font-weight:800;}
+summary::-webkit-details-marker{display:none}
+.sum-left{display:flex; align-items:center; gap:10px; min-width:0}
+.sum-title{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bubble{width:30px; height:30px; border-radius:12px; display:grid; place-items:center; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10);}
+.chev{opacity:.8; transition: transform .15s ease}
+details[open] .chev{transform: rotate(180deg)}
+.acc-body{padding:0 12px 12px; color:var(--muted); line-height:1.55}
+.acc-body p{margin:10px 0 0}
+.acc-body ul{margin:10px 0 0 18px}
+.checklist label{display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:14px; border:1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.03); margin:8px 0; cursor:pointer;}
+.checklist input{margin-top:3px}
+.progress{margin-top:10px; height:10px; background: rgba(255,255,255,.08); border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,.10);}
+.bar{height:100%; width:0%; background: linear-gradient(90deg, rgba(102,227,255,.95), rgba(124,255,177,.95));}
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:76px; background: rgba(18,28,46,.95); border:1px solid rgba(255,255,255,.12); padding:10px 12px; border-radius:14px; box-shadow: var(--shadow); display:none; max-width: 92vw;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo"><img src="logo.png" alt="Logo" onerror="this.style.display='none'; this.parentElement.textContent='🛡️';"/></div>
+    <div class="brand">
+      <div class="name">G&amp;D Security Solutions Ltd</div>
+      <div class="sub">Checklist & Progress</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="hd">
+      <div class="ic" style="background:rgba(124,255,177,.12); border-color:rgba(124,255,177,.18)">✅</div>
+      <div>
+        <h2>Completion Checklist</h2>
+        <div class="note">Saved on your phone (this device only).</div>
+      </div>
+    </div>
+    <div class="bd">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <p class="muted" id="progressText" style="margin:10px 0 0">Progress: 0%</p>
+
+      <div class="callout"><b>Certificates</b><br>Important: For each e-learning module you must enter your name and download/save the completion certificate at the end. If you do not download the certificate, the training cannot be evidenced and you may have to complete it again.</div>
+
+      <div class="checklist" id="checklist">
+        <label><input type="checkbox" data-k="read_pack"> I have read and understood the induction pack</label>
+        <label><input type="checkbox" data-k="contacts"> I know who to contact (Control / Ops / Welfare)</label>
+        <label><input type="checkbox" data-k="guardhouse"> I understand Guardhouse booking on/off & staying late notes</label>
+        <label><input type="checkbox" data-k="uniform"> I understand uniform & presentation policy</label>
+        <label><input type="checkbox" data-k="hs"> I understand health & safety policy</label>
+        <label><input type="checkbox" data-k="incident"> I understand incident reporting requirements</label>
+        <label><input type="checkbox" data-k="comms"> I understand radio & communication expectations</label>
+        <label><input type="checkbox" data-k="conduct"> I understand the code of conduct & zero tolerance rules</label>
+        <label><input type="checkbox" data-k="sia"> I understand SIA licensing compliance</label>
+        <label><input type="checkbox" data-k="pay"> I understand payroll timing & pay structure</label>
+        <label><input type="checkbox" data-k="travel"> I understand travel / lift-share deductions</label>
+        <label><input type="checkbox" data-k="training"> I completed awareness training and downloaded certificates</label>
+        <label><input type="checkbox" data-k="nonavail"> I know how to set non-availability in Guardhouse</label>
+      </div>
+
+      <button id="btnReset" class="tab" style="width:100%; margin-top:10px; cursor:pointer">↩️ Reset checklist</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="tabs">
+  <div class="tabs-inner">
+    <a class="tab" href="index.html">Home<small>Start</small></a>
+    <a class="tab" href="policies.html">Policies<small>All sections</small></a>
+    <a class="tab" href="training.html">Training<small>Links</small></a>
+    <a class="tab active" href="checklist.html">Checklist<small>Progress</small></a>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "gd_induction_checks_tabs_v1";
+const checklist = document.getElementById('checklist');
+const bar = document.getElementById('bar');
+const progressText = document.getElementById('progressText');
+
+function loadState(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }catch{ return {}; } }
+function saveState(s){ localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+function updateProgress(){
+  const inputs = [...checklist.querySelectorAll('input[type="checkbox"]')];
+  const done = inputs.filter(i => i.checked).length;
+  const pct = Math.round((done / inputs.length) * 100);
+  bar.style.width = pct + "%";
+  progressText.textContent = `Progress: ${pct}% (${done}/${inputs.length})`;
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.style.display = 'none', 4200);
+}
+
+const state = loadState();
+[...checklist.querySelectorAll('input[type="checkbox"]')].forEach(cb => {
+  cb.checked = !!state[cb.dataset.k];
+  cb.addEventListener('change', () => {
+    const s = loadState();
+    s[cb.dataset.k] = cb.checked;
+    saveState(s);
+    updateProgress();
+  });
+});
+updateProgress();
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY);
+  [...checklist.querySelectorAll('input[type="checkbox"]')].forEach(cb => cb.checked = false);
+  updateProgress();
+  toast("Checklist reset on this device.");
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
